@@ -125,3 +125,23 @@ module torus(radius, tube_radius, $tubeFn = $fn) {
         translate([radius, 0, 0])
             circle(r=tube_radius, $fn=$tubeFn);
 }
+
+// Creates a 2D segment of a circle between [0, -h] and [0, h], with distention of d, facing right.
+// - h (Number): The vertical distance of the segment's terminators from the origin.
+// - d (Number): The horizontal distance of the segment's apex from the origin.
+module circle_segment(h, d) {
+    // Centre of the circle, on the x axis.
+    c = (d * d - h * h) / (2 * d);
+    // Radius of the circle through [0,-h], [d,0], [0,h].
+    r = (d * d + h * h) / (2 * d);
+    // Half-angle of the arc, as seen from the circle's centre.
+    a = atan2(h, -c);
+
+    // Polygon points: fn+1 points walking the arc from
+    // -half_angle to +half_angle (t = 0 passes through [d,0]).
+    polygon(
+        [
+            for (i = [0:$fn]) let (t = -a + 2 * a * i / $fn) [c + r * cos(t), r * sin(t)],
+        ]
+    );
+}
