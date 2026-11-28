@@ -1,0 +1,61 @@
+name: Validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate OpenSCAD files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install OpenSCAD
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y openscad
+
+      - name: Find and validate all SCAD files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mapfile -d '' files < <(
+            find . -type f -name '*.scad' \
+              -not -path './.git/*' -print0
+          )
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No OpenSCAD files found."
+            exit 0
+          fi
+
+          echo "Found ${#files[@]} OpenSCAD files."
+
+          failed=0
+
+          for file in "${files[@]}"; do
+            echo "::group::Validating $file"
+
+            if openscad --export-format ast \
+                -o /dev/null "$file"; then
+              echo "PASS: $file"
+            else
+              echo "::error file=$file::OpenSCAD validation failed"
+              failed=1
+            fi
+
+            echo "::endgroup::"
+          done
+
+          if [ "$failed" -ne 0 ]; then
+            echo "Some OpenSCAD files failed validation."
+            exit 1
+          fi
+
+          echo "All OpenSCAD files passed validation."
+
