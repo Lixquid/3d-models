@@ -14,10 +14,21 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Restore OpenSCAD package cache
+        uses: actions/cache@v6
+        with:
+          path: /var/cache/apt/archives
+          key: ${{ runner.os }}-${{ runner.arch }}-openscad-apt-v1
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-openscad-apt-
+
       - name: Install OpenSCAD
         run: |
           sudo apt-get update
           sudo apt-get install -y openscad
+
+      - name: Check OpenSCAD installation
+        run: openscad --version
 
       - name: Find and validate all SCAD files
         shell: bash
