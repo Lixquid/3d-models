@@ -30,6 +30,21 @@ module rotate_duplicate(angle, axis = undef) {
     rotate(angle, axis) { children(); }
 }
 
+// Duplicates the given children the given number of times, evenly spaced along the given spacing vector.
+// - count (Number): The number of copies to make.
+// - spacing (Vector[3]): The distance between adjacent copies along each axis.
+module spaced_duplicate(count, spacing) {
+    assert(is_num(count), "count must be a number");
+    assert(count >= 0, "count must not be negative");
+    assert(is_list(spacing) && len(spacing) == 3, "spacing must be a 3-element vector");
+
+    for (i = [0:count - 1]) {
+        translate((i - (count - 1) / 2) * spacing) {
+            children();
+        }
+    }
+}
+
 // Creates a 2D partially filled circle (arc).
 // - radius (Number): The radius of the arc.
 // - angle (Number): The angle of the arc in degrees.
