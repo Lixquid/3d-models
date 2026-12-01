@@ -1,8 +1,36 @@
-// Creates a cable clip to keep cables together. Twist a cable into a loop, then
-// put one half into side of the clip, and the other half in the other side.
-//
-// Width 15mm, Height 40mm, Depth 15mm, Opening 5mm
-//     Good for short cables (~1m), roughly 4mm in diameter
+/* @customizer {
+    "metadata": {
+        "title": "Cable Clip",
+        "author": "Lixquid",
+        "license": "CC BY-NC-SA 4.0",
+        "description": "A cable clip to keep cables together. Twist a cable into a loop, then put one half of the loop into one side of the clip, then push the other half into the other side.\n\nA rough formula for calculating the clip width and height based on the cable length in mm (LENGTH) and radius in mm (RADIUS) is:\nClip Width = sqrt(LENGTH * pi * RADIUS ^ 2 \/ 2.5 * 0.5 * 0.16)\nClip Height = Clip Width * 2.5"
+    },
+    "parameterSets": {
+        "Small (1m cable)": {
+            "!metadata": {
+                "description": "Good for cables 1 metre long, less than 4mm in diameter."
+            },
+            "Clip_Width": 15,
+            "Clip_Height": 40
+        },
+        "Medium (2m cable)": {
+            "!metadata": {
+                "description": "Good for cables 2 metres long, less than 4mm in diameter."
+            },
+            "Clip_Width": 21,
+            "Clip_Height": 52.5
+        }
+    },
+    "params": {
+        "Clip_Width": {"unit": "mm"},
+        "Clip_Height": {"unit": "mm"},
+        "Clip_Depth": {"unit": "mm"},
+        "Clip_Opening": {"unit": "mm"},
+        "Clip_Thickness": {"unit": "mm"},
+        "Clip_Radius": {"unit": "mm"},
+        "Clip_Opening_Guard": {"unit": "mm"}
+    }
+} */
 
 use <../_util.scad>;
 
